@@ -1,15 +1,17 @@
-# Archivo Dockerfile - Funciona aquí, funcionará allá
-# Define un contenedor PHP basado en Apache
-FROM php:8.2-apache     
+# Imagen base con PHP + Apache
+FROM php:8.2-apache
 
-# Copia el proyecto completo
+# Copiar todo el proyecto al servidor web
 COPY . /var/www/html/
+
+# Activar permisos correctos
 RUN chown -R www-data:www-data /var/www/html
 
-# Crea un archivo de configuración adicional
-RUN echo "Listen \${PORT}" > /etc/apache2/ports.conf
+# Habilitar mod_rewrite (opcional pero recomendado)
+RUN a2enmod rewrite
 
-# Railway requiere exponer el puerto 80 para respuesta
+# Exponer puerto 80
 EXPOSE 80
 
+# Iniciar Apache
 CMD ["apache2-foreground"]
