@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fútbol World</title>
+
+<style>
+
+/* =========================
+   🎨 ESTILO GENERAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background: #0f172a;
+    color:white;
+}
+
+/* =========================
+   🔝 HEADER
+========================= */
+
+header{
+    background: linear-gradient(90deg,#145a32,#1e8449);
+    padding:30px;
+    text-align:center;
+}
+
+header h1{
+    font-size:40px;
+}
+
+header p{
+    margin-top:10px;
+}
+
+/* =========================
+   🔗 NAV
+========================= */
+
+nav{
+    background:#0b6623;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:15px;
+}
+
+nav a{
+    background:white;
+    color:#145a32;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    transform:scale(1.1);
+    background:#d4efdf;
+}
+
+/* =========================
+   🧠 CARD PRINCIPAL
+========================= */
+
+.container{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+}
+
+.card{
+    width:400px;
+    max-width:90%;
+    background:white;
+    color:black;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    border-top:10px solid ;
+}
+
+.card h2{
+    color:#145a32;
+    margin-bottom:15px;
+}
+
+.card p{
+    margin:10px 0;
+    font-size:18px;
+}
+
+/* =========================
+   📊 SECCIÓN INFO
+========================= */
+
+.info{
+    margin-top:50px;
+    text-align:center;
+}
+
+.boxes{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    padding:30px;
+}
+
+.box{
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:12px;
+    transition:0.3s;
+}
+
+.box:hover{
+    transform:translateY(-8px);
+}
+
+/* =========================
+   ⚽ FOOTER
+========================= */
+
+footer{
+    margin-top:50px;
+    background:#145a32;
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+    <h1>⚽ Fútbol World</h1>
+    <p>Proyecto PHP + HTML + Docker</p>
+</header>
+
+<!-- =========================
+     NAV
+========================= -->
+
+<nav>
+
+    <a href="?equipo=0">Real Madrid</a>
+    <a href="?equipo=1">Barcelona</a>
+    <a href="?equipo=2">Manchester City</a>
+    <a href="?equipo=3">PSG</a>
+
+</nav>
+
+<!-- =========================
+     CARD PRINCIPAL
+========================= -->
+
+<div class="container">
+
+    <div class="card">
+
+        <h2><?php echo $equipo["nombre"]; ?></h2>
+
+        <p>🌍 País: <?php echo $equipo["pais"]; ?></p>
+
+        <p>🏟️ Estadio: <?php echo $equipo["estadio"]; ?></p>
+
+        <p>🏆 Títulos: <?php echo $equipo["titulos"]; ?></p>
+
+        <p>⚡ <?php echo $equipo["descripcion"]; ?></p>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     INFO EXTRA
+========================= -->
+
+<div class="info">
+
+    <h2>📊 Estadísticas Generales</h2>
+
+    <div class="boxes">
+
+        <div class="box">
+            ⚽ Equipos: 4
+        </div>
+
+        <div class="box">
+            🏆 Champions: Datos reales
+        </div>
+
+        <div class="box">
+            🌍 Ligas: Europa
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+    © 2026 Fútbol World - Proyecto Web
+</footer>
+
+</body>
+
+</html>
